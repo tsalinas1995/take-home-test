@@ -1,0 +1,11 @@
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Domain\bin\Debug\net8.0\Fundo.Applications.Domain.deps.json
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Domain\bin\Debug\net8.0\Fundo.Applications.Domain.dll
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Domain\bin\Debug\net8.0\Fundo.Applications.Domain.pdb
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Domain\obj\Debug\net8.0\Fundo.Applications.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Domain\obj\Debug\net8.0\Fundo.Applications.Domain.AssemblyInfoInputs.cache
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Domain\obj\Debug\net8.0\Fundo.Applications.Domain.AssemblyInfo.cs
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Domain\obj\Debug\net8.0\Fundo.Applications.Domain.csproj.CoreCompileInputs.cache
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Domain\obj\Debug\net8.0\Fundo.Applications.Domain.dll
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Domain\obj\Debug\net8.0\refint\Fundo.Applications.Domain.dll
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Domain\obj\Debug\net8.0\Fundo.Applications.Domain.pdb
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Domain\obj\Debug\net8.0\ref\Fundo.Applications.Domain.dll

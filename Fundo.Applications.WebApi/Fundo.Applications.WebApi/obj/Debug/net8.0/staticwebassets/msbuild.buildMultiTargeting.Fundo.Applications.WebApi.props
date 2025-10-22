@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\Fundo.Applications.WebApi.props" />
+</Project>

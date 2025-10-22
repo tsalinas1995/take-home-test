@@ -1,0 +1,15 @@
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\bin\Debug\net8.0\Fundo.Applications.Infrastructure.deps.json
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\bin\Debug\net8.0\Fundo.Applications.Infrastructure.dll
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\bin\Debug\net8.0\Fundo.Applications.Infrastructure.pdb
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\bin\Debug\net8.0\Fundo.Applications.Domain.dll
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\bin\Debug\net8.0\Fundo.Applications.Domain.pdb
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\obj\Debug\net8.0\Fundo.Applications.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\obj\Debug\net8.0\Fundo.Applications.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\obj\Debug\net8.0\Fundo.Applications.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\obj\Debug\net8.0\Fundo.Applications.Infrastructure.AssemblyInfo.cs
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\obj\Debug\net8.0\Fundo.Applications.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\obj\Debug\net8.0\Fundo.Ap.4112C6C5.Up2Date
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\obj\Debug\net8.0\Fundo.Applications.Infrastructure.dll
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\obj\Debug\net8.0\refint\Fundo.Applications.Infrastructure.dll
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\obj\Debug\net8.0\Fundo.Applications.Infrastructure.pdb
+C:\Users\TASG\source\repos\Fundo.Applications.WebApi\Fundo.Applications.Infrastructure\obj\Debug\net8.0\ref\Fundo.Applications.Infrastructure.dll
