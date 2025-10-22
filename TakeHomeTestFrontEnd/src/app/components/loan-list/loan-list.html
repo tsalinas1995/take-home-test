@@ -1,0 +1,82 @@
+<div class="loan-list-container">
+
+  <h2>Loan List</h2>
+
+  <div class="new-loan-button">
+    <button (click)="createNewLoan()">+ New Loan</button>
+  </div>
+
+  <div *ngIf="selectedLoan" class="edit-form">
+    <h3>{{ isNewLoan ? 'Add New Loan' : 'Edit Loan ' + selectedLoan.id }}</h3>
+
+    <label>
+      Applicant Name:
+      <input type="text" [(ngModel)]="selectedLoan.applicantName">
+    </label>
+
+    <label>
+      Amount:
+      <input type="number" [(ngModel)]="selectedLoan.amount">
+    </label>
+
+    <label>
+      Current Balance:
+      <input type="number" [(ngModel)]="selectedLoan.currentBalance">
+    </label>
+
+    <label>
+      Status:
+      <select [(ngModel)]="selectedLoan.status">
+        <option value="0">Active</option>
+        <option value="1">Paid</option>
+      </select>
+    </label>
+
+    <div class="edit-buttons">
+      <button (click)="saveLoan()">{{ isNewLoan ? 'Create' : 'Save' }}</button>
+      <button (click)="cancelEdit()">Cancel</button>
+    </div>
+  </div>
+
+  <table *ngIf="!loading && loans.length > 0" class="loan-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Applicant</th>
+        <th>Amount</th>
+        <th>Current Balance</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let loan of pagedLoans">
+        <td>{{ loan.id }}</td>
+        <td>{{ loan.applicantName }}</td>
+        <td>{{ loan.amount | currency }}</td>
+        <td>{{ loan.currentBalance | currency }}</td>
+        <td>{{ loan.status }}</td>
+        <td>
+          <button class="icon-button" title="Edit" (click)="editLoan(loan)">
+            <i class="fas fa-edit"></i>
+          </button>
+          <button class="icon-button" title="Delete" (click)="deleteLoan(loan.id)">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && loans.length === 0" class="loading">
+    No loans found.
+  </div>
+
+  <!-- Paginación -->
+  <div *ngIf="totalPages > 1" class="pagination">
+    <button (click)="prevPage()" [disabled]="currentPage === 1">Anterior</button>
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">Siguiente</button>
+  </div>
+
+</div>
