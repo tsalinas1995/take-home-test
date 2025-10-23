@@ -19,6 +19,7 @@ public class LoanManagementIntegrationTests : IClassFixture<WebApplicationFactor
 {
     private readonly HttpClient _client;
     private readonly Mock<ILoanService> _loanServiceMock;
+    private readonly Mock<IApplicantService> _applicantServiceMock;
     private readonly Mock<IMapper> _mapperMock;
     private readonly LoanController _controller;
 
@@ -28,7 +29,8 @@ public class LoanManagementIntegrationTests : IClassFixture<WebApplicationFactor
         _mapperMock = new Mock<IMapper>();
 
         _loanServiceMock = new Mock<ILoanService>();
-        _controller = new LoanController(_loanServiceMock.Object, _mapperMock.Object);
+        _applicantServiceMock = new Mock<IApplicantService>();
+        _controller = new LoanController(_loanServiceMock.Object, _mapperMock.Object, _applicantServiceMock.Object);
     }
 
     private async Task<string> GetJwtTokenAsync()
@@ -136,7 +138,15 @@ public class LoanManagementIntegrationTests : IClassFixture<WebApplicationFactor
             Amount = 1000,
             CurrentBalance = 1000,
             Status = "Active",
-            ApplicantId = 1
+            ApplicantId = 1,
+            ApplicantName = "Tomas Salinas"
+        };
+
+        var applicant = new Applicant
+        {
+            Id = 1,
+            Name = "Tomas Salinas",
+            Email = "tomas@loan.com"
         };
 
         var createdLoan = new Loan
@@ -145,20 +155,38 @@ public class LoanManagementIntegrationTests : IClassFixture<WebApplicationFactor
             Amount = dto.Amount,
             CurrentBalance = dto.CurrentBalance,
             Status = LoanStatus.Active,
-            ApplicantId = dto.ApplicantId
+            ApplicantId = applicant.Id
         };
 
-        _loanServiceMock.Setup(s => s.CreateAsync(It.IsAny<Loan>()))
+        _applicantServiceMock.Setup(a => a.FindByAsync(It.IsAny<Expression<Func<Applicant, bool>>>()))
+                             .ReturnsAsync(new List<Applicant>());
+        _applicantServiceMock.Setup(a => a.CreateAsync(It.IsAny<Applicant>()))
+                             .ReturnsAsync(applicant); 
+
+        _loanServiceMock.Setup(l => l.CreateAsync(It.IsAny<Loan>()))
                         .ReturnsAsync(createdLoan);
+
+        _mapperMock.Setup(m => m.Map<LoanDto>(It.IsAny<Loan>()))
+                   .Returns((Loan loan) => new LoanDto
+                   {
+                       Id = loan.Id,
+                       Amount = loan.Amount,
+                       CurrentBalance = loan.CurrentBalance,
+                       Status = loan.Status.ToString(),
+                       ApplicantId = loan.ApplicantId,
+                       ApplicantName = applicant.Name
+                   });
 
         // Act
         var result = await _controller.Create(dto);
 
         // Assert
-        var createdResult = Assert.IsType<CreatedAtActionResult>(result);
-        var returnedLoan = Assert.IsType<Loan>(createdResult.Value);
+        var okResult = Assert.IsType<OkObjectResult>(result);
+        var returnedLoan = Assert.IsType<LoanDto>(okResult.Value);
         Assert.Equal(10, returnedLoan.Id);
+        Assert.Equal("Tomas Salinas", returnedLoan.ApplicantName);
     }
+
 
     [Fact]
     public async Task UpdateLoan_ShouldReturnNoContent_WhenUpdateSucceeds()
@@ -218,13 +246,67 @@ public class LoanManagementIntegrationTests : IClassFixture<WebApplicationFactor
     {
         // Arrange
         _loanServiceMock.Setup(s => s.GetByIdAsync(It.IsAny<int>()))
-                        .ReturnsAsync((Loan)null); 
+                        .ReturnsAsync((Loan)null);
 
         // Act
         var result = await _controller.Delete(99);
 
         // Assert
-        Assert.IsType<NotFoundResult>(result);
+        var notFoundResult = Assert.IsType<NotFoundObjectResult>(result);
+        Assert.Equal("Loan with id 99 not found.", notFoundResult.Value);
+    }
+
+
+    [Fact]
+    public async Task EndToEnd_FullLoanFlow_ShouldWorkSuccessfully()
+    {
+        var token = await GetJwtTokenAsync();
+        _client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+        var newLoan = new LoanDto
+        {
+            Amount = 1000,
+            CurrentBalance = 1000,
+            Status = "Active",
+            ApplicantName = "John Doe"
+        };
+
+        var createContent = new StringContent(JsonSerializer.Serialize(newLoan), Encoding.UTF8, "application/json");
+        var createResponse = await _client.PostAsync("/api/loan", createContent);
+        Assert.Equal(HttpStatusCode.OK, createResponse.StatusCode);
+
+        var createJson = await createResponse.Content.ReadAsStringAsync();
+        var createdLoan = JsonSerializer.Deserialize<LoanDto>(createJson, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        Assert.NotNull(createdLoan);
+        Assert.True(createdLoan!.Id > 0);
+
+        int loanId = createdLoan.Id;
+
+        var getAllResponse = await _client.GetAsync("/api/loan");
+        Assert.Equal(HttpStatusCode.OK, getAllResponse.StatusCode);
+        var allLoansJson = await getAllResponse.Content.ReadAsStringAsync();
+        Assert.Contains("John Doe", allLoansJson);
+
+        var getByIdResponse = await _client.GetAsync($"/api/loan/{loanId}");
+        Assert.Equal(HttpStatusCode.OK, getByIdResponse.StatusCode);
+        var byIdJson = await getByIdResponse.Content.ReadAsStringAsync();
+        Assert.Contains("John Doe", byIdJson);
+
+        var updatedLoan = createdLoan;
+        updatedLoan.Amount = 1200;
+        var updateContent = new StringContent(JsonSerializer.Serialize(updatedLoan), Encoding.UTF8, "application/json");
+
+        var updateResponse = await _client.PutAsync($"/api/loan/{loanId}", updateContent);
+        Assert.Equal(HttpStatusCode.OK, updateResponse.StatusCode);
+
+        var paymentResponse = await _client.PostAsync($"/api/loan/payment/{loanId}", null);
+        Assert.Equal(HttpStatusCode.OK, paymentResponse.StatusCode);
+
+        var paymentJson = await paymentResponse.Content.ReadAsStringAsync();
+        Assert.Equal(HttpStatusCode.OK, paymentResponse.StatusCode);
+
+        var deleteResponse = await _client.DeleteAsync($"/api/loan/{loanId}");
+        Assert.Equal(HttpStatusCode.NoContent, deleteResponse.StatusCode);
     }
 
 }

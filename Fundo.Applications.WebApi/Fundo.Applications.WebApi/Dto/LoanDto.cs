@@ -11,7 +11,6 @@ namespace Fundo.Applications.WebApi.Dto
         [Range(0, double.MaxValue)]
         public decimal? CurrentBalance { get; set; }
         [Required]
-        [Range(0, 1)]
         public string Status { get; set; } = "Active";
         public int ApplicantId { get; set; }
         [Required]
